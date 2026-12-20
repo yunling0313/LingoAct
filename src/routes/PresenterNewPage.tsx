@@ -255,7 +255,7 @@ export function PresenterNewPage() {
     <main className="center-page presenter-new-page">
       <SetupNotice />
       <form className="panel form-panel" onSubmit={createSession}>
-        <img alt="LingoAct" className="brand-mark-hero" src={`${import.meta.env.BASE_URL}favicon.svg`} />
+        <img alt="Ling" className="brand-mark-hero" src={`${import.meta.env.BASE_URL}logo.png`} />
         <h1>{uiText(APP_PROFILE.id === 'japanese' ? '人際・理解・表達，讓日語在課堂上活起來' : supportsChineseSystemLanguage ? "讓學生愛上中文" : "今天，讓學生愛上互動")}</h1>
         <SystemLanguageSelector />
         <p className="muted">{APP_PROFILE.id === 'guoyu' ? '國語文教學的 AI 助教。' : APP_PROFILE.id === 'japanese' ? uiText('日語教學的 AI 助教。') : APP_PROFILE.id === 'full' ? uiText("華語教學的 AI 助教。") : uiFormat(APP_PROFILE.id === 'english' ? "{0}・英語教學的 AI 助教。" : "{0}・華語教學的 AI 助教。", [uiText(APP_PROFILE.productName)])}</p>

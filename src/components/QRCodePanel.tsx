@@ -28,7 +28,7 @@ export function QRCodePanel({ joinUrl, linkable, onClose, onMinimize, onCollapse
             English 「加入場次」 becomes "Join the class", which took the close
             button off the edge of the window entirely. */}
         <h2>
-          <img alt="" className="qr-lingoact-icon" src={`${import.meta.env.BASE_URL}favicon.svg`} />
+          <img alt="" className="qr-lingoact-icon" src={`${import.meta.env.BASE_URL}logo.png`} />
           <span className="qr-heading-label">{t('joinClass')}</span>
         </h2>
         {(onCollapse || onMinimize || onClose) && (
