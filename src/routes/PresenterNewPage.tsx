@@ -1,7 +1,7 @@
 import { uiText, uiFormat, setUiLanguage } from '../lib/uiText'
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, ArrowsClockwise, CircleNotch, Door, ChartBar, Gear, SignIn, Sparkle, Trash, X } from '@phosphor-icons/react'
+import { ArrowRight, ArrowsClockwise, CircleNotch, Door, ChartBar, Gear, SignIn, Trash, X } from '@phosphor-icons/react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { SetupNotice } from '../components/SetupNotice'
@@ -255,8 +255,8 @@ export function PresenterNewPage() {
     <main className="center-page presenter-new-page">
       <SetupNotice />
       <form className="panel form-panel" onSubmit={createSession}>
-        <span className="form-heading-icon"><Sparkle size={24} /></span>
-        <h1>{uiText(APP_PROFILE.id === 'japanese' ? '聽、說、讀、寫，讓日語在課堂上活起來' : supportsChineseSystemLanguage ? "讓學生愛上中文" : "今天，讓學生愛上互動")}</h1>
+        <img alt="LingoAct" className="brand-mark-hero" src={`${import.meta.env.BASE_URL}favicon.svg`} />
+        <h1>{uiText(APP_PROFILE.id === 'japanese' ? '人際・理解・表達，讓日語在課堂上活起來' : supportsChineseSystemLanguage ? "讓學生愛上中文" : "今天，讓學生愛上互動")}</h1>
         <SystemLanguageSelector />
         <p className="muted">{APP_PROFILE.id === 'guoyu' ? '國語文教學的 AI 助教。' : APP_PROFILE.id === 'japanese' ? uiText('日語教學的 AI 助教。') : APP_PROFILE.id === 'full' ? uiText("華語教學的 AI 助教。") : uiFormat(APP_PROFILE.id === 'english' ? "{0}・英語教學的 AI 助教。" : "{0}・華語教學的 AI 助教。", [uiText(APP_PROFILE.productName)])}</p>
         {courses.length > 0 && <label>{uiText("最近的課程")}<select value={courses.some((item) => item.title === title) ? title : ''} onChange={(event) => {

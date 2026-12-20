@@ -19,11 +19,8 @@ export function HomePage() {
     <main className="home-page">
       <SetupNotice />
       <section className="home-content">
-        {/* The old line spelled out InterAct — I-T-E-R-A-C-T — which is a
-            different product and says nothing about a language class. The four
-            skills are the frame a language teacher actually plans in, and this
-            app now covers all four. */}
-        <p className="eyebrow">{uiText('Bring listening, speaking, reading, and writing to life in your classroom')}</p>
+        <img alt="LingoAct" className="brand-mark-hero" src={`${import.meta.env.BASE_URL}favicon.svg`} />
+        <p className="eyebrow">{uiText('5C 溝通三模式：人際溝通 · 理解詮釋 · 表達演示')}</p>
         <h1>{uiText("LingoAct 語言教學互動系統")}</h1>
         <p className="lede">{uiText("請掃描老師提供的 QR Code，或輸入場次代碼加入課堂。")}</p>
         <div className="home-actions">

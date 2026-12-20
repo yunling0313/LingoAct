@@ -1,12 +1,12 @@
 import { uiText } from '../lib/uiText'
 import { Chat, ClosedCaptioning, Cloud, DiceFive, DoorOpen, Eye, EyeSlash, Gear, Hand, MonitorArrowUp, PaperPlaneTilt, BellRinging, Share, Sparkle, Users, Waveform } from '@phosphor-icons/react'
 import { useState } from 'react'
-import { activitiesFor, SKILL_TABS } from '../lib/activities'
+import { activitiesFor, activityFocusText, activityModes, SKILL_TABS, TOOL_MODE_MAP } from '../lib/activities'
 import { APP_PROFILE } from '../lib/appProfiles'
 import type { ActivityId, SkillTab } from '../lib/activities'
 import { useWorkspaceText } from '../lib/workspaceText'
 import { isPlusEdition } from '../lib/edition'
-import { usePresenterText } from '../lib/presenterI18n'
+import { usePresenterLocale, usePresenterText } from '../lib/presenterI18n'
 import type { Session } from '../types'
 
 type Props = {
@@ -98,8 +98,10 @@ export function PresenterControlPanel({
   onEndClass,
 }: Props) {
   const t = usePresenterText()
+  const locale = usePresenterLocale()
   const w = useWorkspaceText()
   const [category, setCategory] = useState<SkillTab>(APP_PROFILE.defaultSkill)
+  const modeLabel = (mode: SkillTab | 'all') => (mode === 'all' ? w.modeAll : w[mode])
   // The descriptors are static; only the wiring is per-render.
   const handlers: Partial<Record<ActivityId, (() => void) | undefined>> = {
     listeningStudio: onOpenListeningStudio,
@@ -179,10 +181,7 @@ export function PresenterControlPanel({
       </div>
 
       {/* The four a teacher reaches for during a class, two by two at the top
-          where they can be hit without reading. 課堂工具 used to be folded away
-          under the activity library, which put the most-used things furthest
-          down the panel. They share one colour because they are one group:
-          ways to put something in front of the class. */}
+          where they can be hit without reading, each tagged with its 5C role. */}
       <div className="control-action-grid tool-grid">
         {onCaptureScreen && (
           <button
@@ -193,40 +192,68 @@ export function PresenterControlPanel({
             disabled={busy}
           >
             <span className="control-action-icon"><MonitorArrowUp size={18} /></span>
-            {t('captureQuestion')}
+            <span className="control-action-body">
+              <span className="control-action-title">{t('captureQuestion')}</span>
+              <span className="mode-badge" data-mode={TOOL_MODE_MAP.captureQuestion}>{modeLabel(TOOL_MODE_MAP.captureQuestion)}</span>
+            </span>
           </button>
         )}
         <button className="control-action tool-action" type="button" onClick={onOpenTextDispatch} disabled={busy}>
           <span className="control-action-icon"><PaperPlaneTilt size={18} /></span>
-          {t('textDispatch')}
+          <span className="control-action-body">
+            <span className="control-action-title">{t('textDispatch')}</span>
+            <span className="mode-badge" data-mode={TOOL_MODE_MAP.textDispatch}>{modeLabel(TOOL_MODE_MAP.textDispatch)}</span>
+          </span>
         </button>
         <button className="control-action tool-action" type="button" onClick={onOpenWordCloud} disabled={busy}>
           <span className="control-action-icon"><Cloud size={18} /></span>
-          {t('wordCloud')}
+          <span className="control-action-body">
+            <span className="control-action-title">{t('wordCloud')}</span>
+            <span className="mode-badge" data-mode={TOOL_MODE_MAP.wordCloud}>{modeLabel(TOOL_MODE_MAP.wordCloud)}</span>
+          </span>
         </button>
         {isPlusEdition && (
           <button className="control-action tool-action" type="button" onClick={onOpenFileTransfer} disabled={busy}>
             <span className="control-action-icon"><Share size={18} /></span>
-            {t('fileTransfer')}
+            <span className="control-action-body">
+              <span className="control-action-title">{t('fileTransfer')}</span>
+              <span className="mode-badge" data-mode={TOOL_MODE_MAP.fileTransfer}>{modeLabel(TOOL_MODE_MAP.fileTransfer)}</span>
+            </span>
           </button>
         )}
       </div>
       <div className="control-section activity-library">
-        <h2>{w.choose}</h2>
+        <div className="activity-library-head">
+          <h2>{w.choose}</h2>
+          <span className="mode-framework-tag">ACTFL 5C</span>
+        </div>
         <div className="activity-categories" aria-label={w.choose}>
           {SKILL_TABS.map((item) => (
-            <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{w[item]}</button>
+            <button key={item} type="button" data-mode={item} aria-pressed={category === item} onClick={() => setCategory(item)}>
+              <span className="activity-category-label">{w[item]}</span>
+              <span className="activity-category-sub">{w[`${item}Sub`]}</span>
+            </button>
           ))}
         </div>
-        <p className="muted">{w[`${category}Hint`]}</p>
+        <p className="muted activity-mode-hint" data-mode={category}>{w[`${category}Hint`]}</p>
         <div className="control-action-grid" data-category={category}>
-          {activitiesFor(category, APP_PROFILE.activityOrder?.[category]).map(({ id, label, Icon }) => {
+          {activitiesFor(category, APP_PROFILE.activityOrder?.[category]).map((activity) => {
+            const { id, label, Icon } = activity
             const onClick = handlers[id]
             if (!onClick) return null
+            const modes = activityModes(activity)
             return (
-              <button className="control-action picture-control-action" key={id} type="button" onClick={onClick} disabled={busy}>
+              <button className="control-action picture-control-action" key={id} type="button" data-mode={modes[0]} onClick={onClick} disabled={busy}>
                 <span className="control-action-icon"><Icon size={18} /></span>
-                {t(label)}
+                <span className="control-action-body">
+                  <span className="control-action-title">{t(label)}</span>
+                  <span className="control-action-focus">{activityFocusText(activity, locale)}</span>
+                  <span className="mode-badges">
+                    {modes.map((mode) => (
+                      <span className="mode-badge" data-mode={mode} key={mode}>{w[mode]}</span>
+                    ))}
+                  </span>
+                </span>
               </button>
             )
           })}

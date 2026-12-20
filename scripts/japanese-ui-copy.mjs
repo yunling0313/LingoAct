@@ -129,12 +129,15 @@ export const teacherJapanese = {
 }
 
 export const workspaceJapanese = {
-  activities: '活動を始める', current: '現在の活動', history: '授業の記録', choose: '練習する技能',
-  listen: '聞く', speak: '話す', read: '読む', write: '書く', tools: '授業ツール', wrap: '振り返り',
+  activities: '活動を始める', current: '現在の活動', history: '授業の記録', choose: '5C コミュニケーション活動',
+  interpersonal: '対人溝通', interpretive: '理解解釈', presentational: '表現発表',
+  interpersonalSub: 'Interpersonal', interpretiveSub: 'Interpretive', presentationalSub: 'Presentational',
+  modeAll: '3モード共通', tools: '授業ツール', wrap: '振り返り',
   orDispatch: 'または：', fromImage: '画像を使う', noBackdrop: '白紙を使う',
-  listenHint: '聞いて、声に出して、理解を確かめる', speakHint: '音読から、自分の言葉で話す練習へ',
-  readHint: '語彙や文、文章のつながりを読み取る', writeHint: '一文から、まとまりのある文章へ',
-  currentEmpty: '活動を選んで、練習を始めましょう。', historyEmpty: '終了した活動と学習者の回答がここに表示されます。',
+  interpersonalHint: '双方向のやり取り・対話・意味交渉（5C Interpersonal）',
+  interpretiveHint: '聞く・読む・見るを通して意味を理解（5C Interpretive）',
+  presentationalHint: '話す・書く・視覚表現で相手に伝える（5C Presentational）',
+  currentEmpty: '5C コミュニケーション活動を選んで、練習を始めましょう。', historyEmpty: '終了した活動と学習者の回答がここに表示されます。',
   openControls: '授業パネルを開く', hideControls: '授業パネルを閉じる', showJoin: '参加用QRコードを表示',
   next: '次の活動へ', timing: '時間設定（任意）', source: 'この教材で何を練習しますか？', responses: '回答を見る', classroom: '教室',
 }
@@ -233,8 +236,10 @@ export const literalJapanese = {
   '入門・A1': '入門・A1', '初級・A2': '初級・A2', '中級・B1': '中級・B1', '中高級・B2': '中上級・B2', '高級・C1': '上級・C1', '精熟・C2': '熟達・C2',
   '假名入門・日常溝通・JLPT': 'かな入門・日常のコミュニケーション・JLPT', '振假名': 'ふりがな', '日語教學的 AI 助教。': '日本語の授業を支えるAIアシスタント。',
   '例如：日語初級班・週二': '例：初級日本語・火曜日', '聽、說、讀、寫，讓日語在課堂上活起來': '日本語を使う楽しさを、教室に',
+  '人際・理解・表達，讓日語在課堂上活起來': '対人・理解・表現で、日本語を使う楽しさを教室に',
   '設計與開發': '設計・開発',
   'Bring listening, speaking, reading, and writing to life in your classroom': '聞く・話す・読む・書く。教室で言葉を使う楽しさを。',
+  '5C 溝通三模式：人際溝通 · 理解詮釋 · 表達演示': '5C コミュニケーション3モード：対人・理解・表現',
   '不填則使用共用學員端': '空欄の場合は共通の学習者ページを使用',
   '留空即可 —— QR Code 會指向共用學員端，並自動帶上你的專案，學生資料仍然只進你的 Supabase。 商業使用者請自行託管並填入自己的網址。': '空欄の場合、QRコードから共通の学習者ページに接続します。プロジェクト情報は自動で引き継がれ、データはご自身のSupabaseにのみ保存されます。商用利用の場合は独自にホスティングしたURLを入力してください。',
   '管理金鑰': '管理キー', '部署時自動產生，或貼上另一台電腦的金鑰': 'デプロイ時に自動生成、または別の端末のキーを貼り付け',

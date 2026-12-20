@@ -3,7 +3,7 @@ import { formatSeconds } from '../lib/questionTiming'
 import { uiText } from '../lib/uiText'
 import { useMemo, useState } from 'react'
 import { ArrowDown, ArrowUp, Play, Plus, Trash } from '@phosphor-icons/react'
-import { ACTIVITIES, SKILL_TABS, activitiesFor } from '../lib/activities'
+import { ACTIVITIES, SKILL_TABS, activitiesFor, activityModes } from '../lib/activities'
 import type { ActivityId } from '../lib/activities'
 import { APP_PROFILE } from '../lib/appProfiles'
 import { usePresenterLocale, usePresenterText } from '../lib/presenterI18n'
@@ -221,18 +221,26 @@ export function LessonPlan({ courseName, teachingLanguage, busy = false, onStart
     </label>
     {plan.goal && <p className="muted">{chinese ? uiText("從錦囊開啟 AI 活動時，這個目標會作為出題參考，不會顯示給學生。") : "AI uses this goal to create activities launched from your plan. Students do not see the goal."}</p>}
     <ol className="lesson-plan-list">
-      {plan.activities.map((item, index) => <li key={item.id}>
-        <strong>{index + 1}. {labelFor(item.kind)}</strong><p>{summary(item)}</p>
-        <div className="lesson-plan-actions">
-          {onStart && <button disabled={busy} type="button" onClick={() => onStart(item, plan.goal.trim())}><Play size={15} />{chinese ? uiText("開啟活動") : 'Open activity'}</button>}
-          <button className="ghost-button icon-button" disabled={index === 0 || busy} type="button" aria-label={chinese ? uiText("往前移") : 'Move up'} onClick={() => move(index, -1)}><ArrowUp size={16} /></button>
-          <button className="ghost-button icon-button" disabled={index === plan.activities.length - 1 || busy} type="button" aria-label={chinese ? uiText("往後移") : 'Move down'} onClick={() => move(index, 1)}><ArrowDown size={16} /></button>
-          <button className="ghost-button icon-button" disabled={busy} type="button" aria-label={chinese ? uiText("移除項目") : 'Remove planned activity'} onClick={() => save({ ...plan, activities: plan.activities.filter((candidate) => candidate.id !== item.id) })}><Trash size={16} /></button>
-        </div>
-      </li>)}
+      {plan.activities.map((item, index) => {
+        const activity = ACTIVITIES.find((candidate) => candidate.id === item.kind)
+        const modes = activity ? activityModes(activity) : []
+        return <li key={item.id}>
+          <div className="lesson-plan-item-head">
+            <strong>{index + 1}. {labelFor(item.kind)}</strong>
+            {modes.length > 0 && <span className="mode-badges">{modes.map((mode) => <span className="mode-badge" data-mode={mode} key={mode}>{w[mode]}</span>)}</span>}
+          </div>
+          <p>{summary(item)}</p>
+          <div className="lesson-plan-actions">
+            {onStart && <button disabled={busy} type="button" onClick={() => onStart(item, plan.goal.trim())}><Play size={15} />{chinese ? uiText("開啟活動") : 'Open activity'}</button>}
+            <button className="ghost-button icon-button" disabled={index === 0 || busy} type="button" aria-label={chinese ? uiText("往前移") : 'Move up'} onClick={() => move(index, -1)}><ArrowUp size={16} /></button>
+            <button className="ghost-button icon-button" disabled={index === plan.activities.length - 1 || busy} type="button" aria-label={chinese ? uiText("往後移") : 'Move down'} onClick={() => move(index, 1)}><ArrowDown size={16} /></button>
+            <button className="ghost-button icon-button" disabled={busy} type="button" aria-label={chinese ? uiText("移除項目") : 'Remove planned activity'} onClick={() => save({ ...plan, activities: plan.activities.filter((candidate) => candidate.id !== item.id) })}><Trash size={16} /></button>
+          </div>
+        </li>
+      })}
     </ol>
     <div className="lesson-plan-groups" aria-label={chinese ? uiText("活動類別") : 'Activity category'}>
-      {groups.map((item) => <button key={item.id} type="button" aria-pressed={group === item.id} onClick={() => chooseGroup(item.id)}>{item.label}</button>)}
+      {groups.map((item) => <button key={item.id} type="button" data-mode={item.id} aria-pressed={group === item.id} onClick={() => chooseGroup(item.id)}>{item.label}</button>)}
     </div>
     <label>{chinese ? uiText("加入一個活動") : 'Add an activity'}
       <select value={draft.kind} onChange={(event) => setDraft(initialActivity(event.target.value as PlannedActivityKind, language))}>{availableKinds.map((value) => <option key={value} value={value}>{labelFor(value)}</option>)}</select>

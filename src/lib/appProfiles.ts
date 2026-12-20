@@ -21,11 +21,11 @@ export type AppProfile = {
 const profiles: Record<AppProfileId, AppProfile> = {
   japanese: {
     id: 'japanese', productName: 'LingoAct-JP', shortName: '日語教學版',
-    defaultTrack: 'ja', allowedTracks: ['ja'], defaultSkill: 'listen',
+    defaultTrack: 'ja', allowedTracks: ['ja'], defaultSkill: 'interpretive',
   },
   sc: {
     id: 'sc', productName: 'LingoAct-SC', shortName: '中文教学版',
-    defaultTrack: 'putonghua', allowedTracks: ['putonghua'], defaultSkill: 'listen',
+    defaultTrack: 'putonghua', allowedTracks: ['putonghua'], defaultSkill: 'interpretive',
   },
   full: {
     id: 'full',
@@ -33,7 +33,7 @@ const profiles: Record<AppProfileId, AppProfile> = {
     shortName: '完整教學版',
     defaultTrack: 'huayu',
     allowedTracks: ['huayu', 'guoyu', 'en', 'ja', 'ko', 'fr', 'es', 'de', 'vi'],
-    defaultSkill: 'speak',
+    defaultSkill: 'interpersonal',
   },
   huayu: {
     id: 'huayu',
@@ -41,7 +41,7 @@ const profiles: Record<AppProfileId, AppProfile> = {
     shortName: '華語教學版',
     defaultTrack: 'huayu',
     allowedTracks: ['huayu', 'putonghua'],
-    defaultSkill: 'listen',
+    defaultSkill: 'interpersonal',
   },
   english: {
     id: 'english',
@@ -49,7 +49,7 @@ const profiles: Record<AppProfileId, AppProfile> = {
     shortName: 'English',
     defaultTrack: 'en',
     allowedTracks: ['en'],
-    defaultSkill: 'listen',
+    defaultSkill: 'interpretive',
   },
   guoyu: {
     id: 'guoyu',
@@ -57,7 +57,7 @@ const profiles: Record<AppProfileId, AppProfile> = {
     shortName: '國語文教學版',
     defaultTrack: 'guoyu',
     allowedTracks: ['guoyu'],
-    defaultSkill: 'read',
+    defaultSkill: 'interpretive',
   },
   // The Traditional-only edition retains its legacy profile id for old join links
   // and saved courses, while its visible name and branding are now LingoAct TC.
@@ -67,7 +67,7 @@ const profiles: Record<AppProfileId, AppProfile> = {
     shortName: '繁體中文版',
     defaultTrack: 'huayu',
     allowedTracks: ['huayu'],
-    defaultSkill: 'listen',
+    defaultSkill: 'interpersonal',
   },
 }
 

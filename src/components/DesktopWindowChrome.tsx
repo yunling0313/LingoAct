@@ -24,6 +24,7 @@ export function DesktopWindowChrome({ confirmClose = true, onBack }: DesktopWind
     <header className="desktop-window-chrome">
       <div className="desktop-drag-handle" title={t('dragWindow')}>
         <DotsSixVertical size={16} />
+        <img alt="" className="brand-logo" src={`${import.meta.env.BASE_URL}favicon.svg`} />
         <span>{APP_PROFILE.id === 'japanese' ? APP_PROFILE.productName : 'LingoAct'}</span>
       </div>
       <div className="desktop-window-actions">

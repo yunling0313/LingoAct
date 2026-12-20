@@ -1,45 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="LingoAct">
-  <title>LingoAct</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="LingoAct 5C">
+  <title>LingoAct 5C</title>
   <!--
-    Two speech bubbles in conversation: the upper one carries horizontal rules,
-    the lower one vertical ones. Horizontal against vertical is the difference
-    between the writing systems this app's teachers work across, and it is the
-    one detail here that no general classroom tool would have. It also survives
-    being 16px wide, which a letterform would not, and needs no font installed
-    on the machine that renders it.
+    Three balanced speech bubbles arranged in a triad around a central spark,
+    representing the three ACTFL 5C modes of communication:
+    Interpersonal (pearl), Interpretive (mint-teal), and Presentational (amber-gold).
+    Bold geometric silhouettes stay legible down to 16px without relying on any font.
   -->
   <defs>
-    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8a3468"/>
-      <stop offset="1" stop-color="#5c2046"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#332268"/>
+      <stop offset="52%" stop-color="#6e2c68"/>
+      <stop offset="100%" stop-color="#a53f6a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a4f7ea"/>
+      <stop offset="100%" stop-color="#45c7b5"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe7ad"/>
+      <stop offset="100%" stop-color="#f2ac45"/>
+    </linearGradient>
+    <linearGradient id="pearl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fde8f2"/>
     </linearGradient>
   </defs>
 
-  <rect width="512" height="512" rx="116" fill="url(#badge)"/>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
 
-  <g transform="translate(256 256) scale(1.15) translate(-256 -256)">
+  <!-- Subtle orbital ring uniting the three communication modes -->
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="10" stroke-dasharray="14 16" stroke-linecap="round"/>
 
-  <!-- Back bubble: the language being explained in. -->
-  <g fill="#fdeaf2">
-    <path d="M124 96h114a48 48 0 0 1 48 48v72a48 48 0 0 1-48 48h-70l-52 56a8 8 0 0 1-13.86-5.46V262.5A48 48 0 0 1 76 216v-72a48 48 0 0 1 48-48z"/>
-  </g>
-  <g fill="#7b2d5e">
-    <rect x="112" y="136" width="138" height="17" rx="8.5"/>
-    <rect x="112" y="170" width="138" height="17" rx="8.5"/>
-    <rect x="112" y="204" width="92" height="17" rx="8.5"/>
-  </g>
-
-  <!-- Front bubble: the language being taught. Outlined in the badge colour so
-       it reads as sitting in front rather than merging with the one behind. -->
+  <!-- Interpersonal (top-left, pearl): interactive two-way dialogue -->
   <g>
-    <path
-      d="M274 214h114a48 48 0 0 1 48 48v72a48 48 0 0 1-48 48v41.04a8 8 0 0 1-13.86 5.46l-52-56h-48a48 48 0 0 1-48-48v-72a48 48 0 0 1 48-48z"
-      fill="#ffffff" stroke="#6b2653" stroke-width="16"/>
+    <path d="M114 92 H200 A42 42 0 0 1 242 134 V190 A42 42 0 0 1 200 232 H168 L138 264 Q132 270 128 262 L136 232 H114 A42 42 0 0 1 72 190 V134 A42 42 0 0 1 114 92 Z" fill="url(#pearl)" stroke="#4c235c" stroke-width="11" stroke-linejoin="round"/>
+    <circle cx="122" cy="162" r="12.5" fill="#6e2c68"/>
+    <circle cx="157" cy="162" r="12.5" fill="#a53f6a"/>
+    <circle cx="192" cy="162" r="12.5" fill="#6e2c68"/>
   </g>
-  <g fill="#7b2d5e">
-    <rect x="281" y="253" width="17" height="90" rx="8.5"/>
-    <rect x="323" y="253" width="17" height="90" rx="8.5"/>
-    <rect x="365" y="253" width="17" height="62" rx="8.5"/>
+
+  <!-- Interpretive (top-right, mint-teal): listening & reading comprehension -->
+  <g>
+    <path d="M312 92 H398 A42 42 0 0 1 440 134 V190 A42 42 0 0 1 398 232 H376 L384 262 Q380 270 374 264 L344 232 H312 A42 42 0 0 1 270 190 V134 A42 42 0 0 1 312 92 Z" fill="url(#teal)" stroke="#4c235c" stroke-width="11" stroke-linejoin="round"/>
+    <circle cx="322" cy="162" r="11.5" fill="#165759"/>
+    <path d="M350 139a30 30 0 0 1 0 46" fill="none" stroke="#165759" stroke-width="13.5" stroke-linecap="round"/>
+    <path d="M376 123a50 50 0 0 1 0 78" fill="none" stroke="#165759" stroke-width="13.5" stroke-linecap="round"/>
   </g>
+
+  <!-- Presentational (bottom-center, warm amber-gold): expressing & presenting -->
+  <g>
+    <path d="M180 288 H332 A42 42 0 0 1 374 330 V376 A42 42 0 0 1 332 418 H282 L256 448 Q250 454 246 446 L252 418 H180 A42 42 0 0 1 138 376 V330 A42 42 0 0 1 180 288 Z" fill="url(#gold)" stroke="#4c235c" stroke-width="11" stroke-linejoin="round"/>
+    <rect x="184" y="330" width="144" height="16" rx="8" fill="#6b3c0b"/>
+    <rect x="208" y="362" width="96" height="16" rx="8" fill="#6b3c0b" fill-opacity="0.78"/>
   </g>
+
+  <!-- Central 4-point spark uniting all three modes -->
+  <path d="M256 228 L264 248.5 L284.5 256 L264 263.5 L256 284 L248 263.5 L227.5 256 L248 248.5 Z" fill="#ffffff" stroke="#4c235c" stroke-width="7" stroke-linejoin="round"/>
 </svg>
